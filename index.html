@@ -1,171 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simanto Mondal - Portfolio</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      color: #f5f5f5;
-      background-color: #0b0b0c;
-    }
-    header {
-      padding: 4rem 1.5rem;
-      text-align: center;
-      background: linear-gradient(145deg, #161618, #0b0b0c);
-      border-bottom: 1px solid #d4af3744;
-    }
-    .tag {
-      display: inline-block;
-      color: #d4af37;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-    header h1 {
-      font-size: 2.6rem;
-      color: #ffffff;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.5px;
-    }
-    header h1 span {
-      color: #d4af37;
-    }
-    header p {
-      font-size: 1.05rem;
-      color: #b5b5b8;
-      max-width: 580px;
-      margin: 0 auto 1.75rem;
-    }
-    .btn {
-      display: inline-block;
-      padding: 0.75rem 1.75rem;
-      background-color: #d4af37;
-      color: #0b0b0c;
-      text-decoration: none;
-      font-weight: 600;
-      border-radius: 6px;
-      transition: transform 0.2s, background-color 0.2s;
-    }
-    .btn:hover {
-      background-color: #e5c158;
-      transform: translateY(-2px);
-    }
-    section {
-      padding: 3rem 1.5rem;
-      max-width: 860px;
-      margin: 0 auto;
-      border-bottom: 1px solid #222226;
-    }
-    section:last-of-type {
-      border-bottom: none;
-    }
-    h2 {
-      font-size: 1.6rem;
-      margin-bottom: 1.5rem;
-      color: #d4af37;
-      letter-spacing: 0.5px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      padding: 1.5rem;
-      background: #141416;
-      border-radius: 8px;
-      border: 1px solid #2a2a2e;
-      transition: border-color 0.2s;
-    }
-    .card:hover {
-      border-color: #d4af3788;
-    }
-    .card h3 {
-      font-size: 1.2rem;
-      color: #ffffff;
-      margin-bottom: 0.5rem;
-    }
-    .card p {
-      font-size: 0.95rem;
-      color: #a8a8ad;
-    }
-    .contact-box {
-      background: #141416;
-      padding: 2rem;
-      border-radius: 8px;
-      border: 1px solid #d4af3744;
-      text-align: center;
-    }
-    .contact-box p {
-      color: #b5b5b8;
-      margin-bottom: 1rem;
-    }
-    .email-link {
-      color: #d4af37;
-      font-size: 1.1rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      font-size: 0.85rem;
-      color: #77777c;
-      border-top: 1px solid #1e1e22;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="Simanto Mondal helps learners and brands grow through digital skills, wellness initiatives, and high-impact video production.">
+  <title>Simanto Mondal | Digital Entrepreneur</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-
-  <header>
-    <div class="tag">Digital Entrepreneur • Kolkata</div>
-    <h1>Simanto <span>Mondal</span></h1>
-    <p>Connecting people with professional learning opportunities, skill development, and creative visual storytelling.</p>
-    <a href="#work" class="btn">Explore What I Do</a>
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Simanto Mondal home">SM<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
   </header>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p style="color: #c8c8cc;">
-      Based near Kolkata, West Bengal, I focus on empowering learners and brands through structured digital skill education, wellness initiatives, and high-impact video production. Whether building practical career pathways or crafting engaging visual content, my goal is to deliver clear, real-world value.
-    </p>
-  </section>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">Digital Entrepreneur <span>•</span> Kolkata</p>
+        <h1 id="hero-title">Simanto <span class="gold-text">Mondal</span></h1>
+        <p class="hero-copy" id="hero-subtitle">Empowering learners and brands through structured digital skill education, wellness initiatives, and high-impact video production.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#courses">Explore Courses &amp; Services <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#" data-whatsapp="Hello Simanto, I would like to know more about your courses and services.">Chat on WhatsApp</a>
+        </div>
+        <a class="scroll-cue" href="#about"><span></span> Scroll to explore</a>
+      </div>
+      <div class="hero-index" aria-hidden="true">01 / 06</div>
+    </section>
 
-  <section id="work">
-    <h2>What I Do</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Skill & Career Mentorship</h3>
-        <p>Guiding learners toward practical certifications in Digital Marketing, AI, Graphic Design, Spoken English, and Wellness.</p>
+    <section class="section-wrap" id="about">
+      <div class="container about-layout">
+        <div class="section-heading">
+          <p class="eyebrow">A little about me</p>
+          <h2>Purposeful work.<br><span class="gold-text">Real-world growth.</span></h2>
+        </div>
+        <div class="about-copy">
+          <p id="about-text">Based near Kolkata, West Bengal, I help learners build practical career paths in digital skills and wellness, while producing high-retention video content for creators and brands. My focus is on clear guidance, useful skills, and creative work that delivers real-world value.</p>
+          <div class="about-note"><span class="note-mark">✦</span><span>Learn with purpose. Create with impact.</span></div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Video Editing & Motion</h3>
-        <p>Producing clean YouTube explainers, cinematic Instagram Reels, and high-retention vertical videos for creators and brands.</p>
+    </section>
+
+    <section class="section-wrap section-muted" id="courses">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div><p class="eyebrow">Learn something that moves you forward</p><h2>Courses &amp; <span class="gold-text">Mentorship</span></h2></div>
+          <p class="section-intro">Practical learning paths for your next chapter—choose a course and ask me anything.</p>
+        </div>
+        <div class="card-grid course-grid" id="course-list" aria-live="polite"></div>
       </div>
-      <div class="card">
-        <h3>Digital Solutions</h3>
-        <p>Designing modern web portfolios, interactive tools, and streamlined digital workflows tailored for growth.</p>
+    </section>
+
+    <section class="section-wrap" id="services">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div><p class="eyebrow">Creative production &amp; digital solutions</p><h2>Services &amp; <span class="gold-text">Selected Work</span></h2></div>
+          <p class="section-intro">Thoughtful digital experiences and engaging edits, made to help your ideas stand out.</p>
+        </div>
+        <div class="card-grid service-grid" id="service-list" aria-live="polite"></div>
       </div>
+    </section>
+
+    <section class="section-wrap section-muted" id="gallery">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div><p class="eyebrow">Moments, milestones &amp; behind the scenes</p><h2>Gallery &amp; <span class="gold-text">Achievements</span></h2></div>
+          <p class="section-intro">A few highlights from the learning and creative journey.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section-wrap contact-section" id="contact">
+      <div class="container contact-layout">
+        <div>
+          <p class="eyebrow">Let's make something meaningful</p>
+          <h2>Have a project<br>or a question?</h2>
+          <p class="contact-copy">Tell me what you're working on. I’ll get back to you as soon as I can.</p>
+          <a class="email-link" id="contact-email" href="mailto:mbidhan474@gmail.com">mbidhan474@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+        <form class="inquiry-form" id="inquiry-form">
+          <label for="visitor-name">Your name</label>
+          <input id="visitor-name" name="name" autocomplete="name" required placeholder="How should I address you?">
+          <label for="visitor-phone">Phone / WhatsApp number</label>
+          <input id="visitor-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91 00000 00000">
+          <label for="visitor-interest">Interested in</label>
+          <select id="visitor-interest" name="interest" required>
+            <option value="" selected disabled>Choose an area</option>
+          </select>
+          <label for="visitor-message">Your message</label>
+          <textarea id="visitor-message" name="message" rows="3" required placeholder="A few details about what you need..."></textarea>
+          <button class="button button-primary form-submit" type="submit">Send inquiry on WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Your message opens in WhatsApp so you can review it before sending.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand" href="#home">SM<span>.</span></a>
+      <div class="social-links" id="social-links" aria-label="Social media links"></div>
+      <p>© 2026 Simanto Mondal. All rights reserved.</p>
     </div>
-  </section>
-
-  <section id="contact">
-    <h2>Get In Touch</h2>
-    <div class="contact-box">
-      <p>Interested in collaborating, learning new skills, or working together on a video project?</p>
-      <a href="mailto:mbidhan474@gmail.com" class="email-link">mbidhan474@gmail.com</a>
-    </div>
-  </section>
-
-  <footer>
-    &copy; 2026 Simanto Mondal. All rights reserved.
+    <button class="admin-link" id="admin-open" type="button" aria-label="Open admin login"><svg aria-hidden="true" viewBox="0 0 16 18"><rect x="3" y="7" width="10" height="9" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg> Admin</button>
   </footer>
 
+  <div class="modal-backdrop" id="admin-modal" hidden>
+    <section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <button class="modal-close" id="admin-close" type="button" aria-label="Close admin panel">×</button>
+      <div id="login-view">
+        <p class="eyebrow">Private access</p>
+        <h2 id="admin-title">Admin <span class="gold-text">Login</span></h2>
+        <p class="admin-description">Enter your authorized email to receive a one-time verification code.</p>
+        <form id="email-form">
+          <label for="admin-email">Email address</label>
+          <input id="admin-email" type="email" autocomplete="email" required value="mbidhan474@gmail.com">
+          <button class="button button-primary full-button" type="submit">Send Code</button>
+        </form>
+        <form id="otp-form" hidden>
+          <label for="admin-otp">6-digit verification code</label>
+          <input id="admin-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000">
+          <button class="button button-primary full-button" type="submit">Verify &amp; Continue</button>
+          <button class="text-button" id="resend-code" type="button">Send a new code</button>
+        </form>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <p class="demo-notice">Static-site demo access only: browser-side OTP is not secure authentication. Configure EmailJS in <code>app.js</code> to send OTP emails; use a server-side auth provider such as Supabase Auth before protecting sensitive content.</p>
+      </div>
+      <div id="dashboard-view" hidden>
+        <div class="dashboard-top">
+          <div><p class="eyebrow">Site management</p><h2 id="admin-title-dashboard">Control <span class="gold-text">Panel</span></h2></div>
+          <button class="text-button logout-button" id="admin-logout" type="button">Logout</button>
+        </div>
+        <div class="dashboard-actions">
+          <button class="button button-outline button-small" id="preview-site" type="button">Preview Live Site</button>
+          <button class="button button-primary button-small" id="export-config" type="button">Export JSON / Save Changes</button>
+        </div>
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" role="tab" aria-selected="true" data-tab="profile">Profile &amp; Settings</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="courses">Courses</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="services">Services &amp; Projects</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="gallery">Gallery</button>
+        </div>
+        <div class="admin-panel" id="admin-panel" role="tabpanel"></div>
+        <p class="save-status" id="save-status" aria-live="polite">Changes save automatically in this browser.</p>
+      </div>
+    </section>
+  </div>
 </body>
 </html>
