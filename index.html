@@ -1,15 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Simanto Mondal - Portfolio</title>    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #e0e0e0; background-color: #121212; }
-        header { padding: 2rem 1rem; text-align: center; background: #1e1e1e; border-bottom: 1px solid #333; }
-        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #fff; }
-        header p { font-size: 1.1rem; color: #b0b0b0; max-width: 600px; margin: 0 auto; }
-        section { padding: 3rem 1rem; max-width: 800px; margin: 0 auto; border-bottom: 1px solid #333; }
-        h2 { font-size: 1.8rem; margin-bottom: 1.5rem; color: #fff; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
-        .card { padding: 1.5rem; background: #1e1e1e; border-radius: 8px; border: 1px solid #333; }
-        .card h3 { font-size: 1.3rem; color: #f0f0f0; margin-bottom: 0.5rem; }
-        ul { list-style-type: none; padding-left: 0; }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simanto Mondal - Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: #f5f5f5;
+      background-color: #0b0b0c;
+    }
+    header {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(145deg, #161618, #0b0b0c);
+      border-bottom: 1px solid #d4af3744;
+    }
+    .tag {
+      display: inline-block;
+      color: #d4af37;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    header h1 {
+      font-size: 2.6rem;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+    header h1 span {
+      color: #d4af37;
+    }
+    header p {
+      font-size: 1.05rem;
+      color: #b5b5b8;
+      max-width: 580px;
+      margin: 0 auto 1.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      background-color: #d4af37;
+      color: #0b0b0c;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn:hover {
+      background-color: #e5c158;
+      transform: translateY(-2px);
+    }
+    section {
+      padding: 3rem 1.5rem;
+      max-width: 860px;
+      margin: 0 auto;
+      border-bottom: 1px solid #222226;
+    }
+    section:last-of-type {
+      border-bottom: none;
+    }
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: #d4af37;
+      letter-spacing: 0.5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      padding: 1.5rem;
+      background: #141416;
+      border-radius: 8px;
+      border: 1px solid #2a2a2e;
+      transition: border-color 0.2s;
+    }
+    .card:hover {
+      border-color: #d4af3788;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #a8a8ad;
+    }
+    .contact-box {
+      background: #141416;
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid #d4af3744;
+      text-align: center;
+    }
+    .contact-box p {
+      color: #b5b5b8;
+      margin-bottom: 1rem;
+    }
+    .email-link {
+      color: #d4af37;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: #77777c;
+      border-top: 1px solid #1e1e22;
+    }
+  </style>
+</head>
+<body>
 
+  <header>
+    <div class="tag">Digital Entrepreneur • Kolkata</div>
+    <h1>Simanto <span>Mondal</span></h1>
+    <p>Connecting people with professional learning opportunities, skill development, and creative visual storytelling.</p>
+    <a href="#work" class="btn">Explore What I Do</a>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="color: #c8c8cc;">
+      Based near Kolkata, West Bengal, I focus on empowering learners and brands through structured digital skill education, wellness initiatives, and high-impact video production. Whether building practical career pathways or crafting engaging visual content, my goal is to deliver clear, real-world value.
+    </p>
+  </section>
+
+  <section id="work">
+    <h2>What I Do</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Skill & Career Mentorship</h3>
+        <p>Guiding learners toward practical certifications in Digital Marketing, AI, Graphic Design, Spoken English, and Wellness.</p>
+      </div>
+      <div class="card">
+        <h3>Video Editing & Motion</h3>
+        <p>Producing clean YouTube explainers, cinematic Instagram Reels, and high-retention vertical videos for creators and brands.</p>
+      </div>
+      <div class="card">
+        <h3>Digital Solutions</h3>
+        <p>Designing modern web portfolios, interactive tools, and streamlined digital workflows tailored for growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Get In Touch</h2>
+    <div class="contact-box">
+      <p>Interested in collaborating, learning new skills, or working together on a video project?</p>
+      <a href="mailto:mbidhan474@gmail.com" class="email-link">mbidhan474@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Simanto Mondal. All rights reserved.
+  </footer>
+
+</body>
+</html>
