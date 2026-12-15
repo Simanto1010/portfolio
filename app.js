@@ -3,8 +3,15 @@
 const STORAGE_KEY = "simanto-portfolio-config-v2";
 const SESSION_KEY = "simanto-portfolio-admin-session-v2";
 const SESSION_DURATION = 12 * 60 * 60 * 1000;
-const ADMIN_PASSWORD = "admin2026"; // Demo password; change this before publishing.
 const EMAIL_ADDRESS = "mbidhan474@gmail.com";
+// EmailJS browser credentials are public identifiers, not secret keys. Restrict the
+// EmailJS service to this site's domain; client-side OTP is not strong authentication.
+const EMAILJS_SERVICE_ID = "service_mlgyazg";
+const EMAILJS_TEMPLATE_ID = "template_eezohki";
+const EMAILJS_PUBLIC_KEY = "tbWrPEGftP371tQ8Y";
+const OTP_LIFETIME = 10 * 60 * 1000;
+const OTP_RESEND_DELAY = 60 * 1000;
+const OTP_MAX_ATTEMPTS = 5;
 const SOCIAL_NAMES = ["WhatsApp", "Instagram", "Facebook", "YouTube", "Fiverr"];
 const CATEGORIES = ["Reels & Shorts", "YouTube", "Motion & AI"];
 
@@ -87,6 +94,11 @@ let config = readConfig();
 let activeTab = "profile";
 let editingItem = null;
 let activeFilter = "All";
+let pendingOtp = "";
+let otpExpiresAt = 0;
+let otpLastSentAt = 0;
+let otpAttempts = 0;
+let emailJsPromise;
 
 function saveConfig() {
   try {
@@ -274,16 +286,85 @@ function closeAdmin() {
 }
 
 function showLogin() {
+  pendingOtp = "";
   document.getElementById("login-view").hidden = false;
   document.getElementById("dashboard-view").hidden = true;
-  document.getElementById("admin-password").value = "";
-  document.getElementById("admin-password").focus();
+  document.getElementById("otp-form").hidden = true;
+  document.getElementById("send-code").disabled = false;
+  document.getElementById("login-error").textContent = "";
+  document.getElementById("send-code").focus();
 }
 
 function showDashboard() {
   document.getElementById("login-view").hidden = true;
   document.getElementById("dashboard-view").hidden = false;
+  pendingOtp = "";
   renderAdminPanel();
+}
+
+function createOtp() {
+  const randomValues = new Uint32Array(1);
+  crypto.getRandomValues(randomValues);
+  return String(randomValues[0] % 1_000_000).padStart(6, "0");
+}
+
+function loadEmailJs() {
+  if (window.emailjs) return Promise.resolve(window.emailjs);
+  if (emailJsPromise) return emailJsPromise;
+  emailJsPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+    script.async = true;
+    script.onload = () => window.emailjs ? resolve(window.emailjs) : reject(new Error("EmailJS loaded without its client library."));
+    script.onerror = () => reject(new Error("EmailJS could not be loaded."));
+    document.head.appendChild(script);
+  });
+  return emailJsPromise;
+}
+
+async function sendVerificationCode() {
+  const error = document.getElementById("login-error");
+  const sendButton = document.getElementById("send-code");
+  error.textContent = "";
+  if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+    error.textContent = "Email verification is not configured. Add the EmailJS service ID, template ID, and public key in app.js.";
+    return;
+  }
+  if (Date.now() - otpLastSentAt < OTP_RESEND_DELAY) {
+    const seconds = Math.ceil((OTP_RESEND_DELAY - (Date.now() - otpLastSentAt)) / 1000);
+    error.textContent = `Please wait ${seconds} seconds before requesting another code.`;
+    return;
+  }
+
+  sendButton.disabled = true;
+  sendButton.textContent = "Sending verification code…";
+  try {
+    const code = createOtp();
+    const emailjs = await loadEmailJs();
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email: EMAIL_ADDRESS,
+      email: EMAIL_ADDRESS,
+      recipient: EMAIL_ADDRESS,
+      otp: code,
+      passcode: code
+    });
+    pendingOtp = code;
+    otpExpiresAt = Date.now() + OTP_LIFETIME;
+    otpLastSentAt = Date.now();
+    otpAttempts = 0;
+    document.getElementById("otp-email").textContent = EMAIL_ADDRESS;
+    document.getElementById("otp-form").hidden = false;
+    document.getElementById("admin-code").value = "";
+    document.getElementById("admin-code").focus();
+  } catch (sendError) {
+    if (!window.emailjs) emailJsPromise = undefined;
+    console.error("EmailJS could not send the admin verification code.", sendError);
+    error.textContent = "The verification email could not be sent. Check the EmailJS IDs, template variables, and email service settings.";
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = otpLastSentAt ? "Send a new code" : "Email me a verification code";
+  }
 }
 
 function field(label, name, value, options = {}) {
@@ -459,11 +540,25 @@ document.addEventListener("keydown", (event) => {
 window.addEventListener("hashchange", () => {
   if (location.hash === "#admin") openAdmin();
 });
-document.getElementById("login-form").addEventListener("submit", (event) => {
+document.getElementById("send-code").addEventListener("click", sendVerificationCode);
+document.getElementById("resend-code").addEventListener("click", sendVerificationCode);
+document.getElementById("otp-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const password = document.getElementById("admin-password").value;
-  if (password !== ADMIN_PASSWORD) {
-    document.getElementById("login-error").textContent = "That password didn’t match. Please try again.";
+  const error = document.getElementById("login-error");
+  if (!pendingOtp || Date.now() >= otpExpiresAt) {
+    pendingOtp = "";
+    error.textContent = "This code has expired. Request a new verification code.";
+    return;
+  }
+  const enteredCode = document.getElementById("admin-code").value.trim();
+  if (enteredCode !== pendingOtp) {
+    otpAttempts += 1;
+    if (otpAttempts >= OTP_MAX_ATTEMPTS) {
+      pendingOtp = "";
+      error.textContent = "Too many incorrect attempts. Request a new verification code.";
+      return;
+    }
+    error.textContent = `That code didn't match. ${OTP_MAX_ATTEMPTS - otpAttempts} attempts remaining.`;
     return;
   }
   try {

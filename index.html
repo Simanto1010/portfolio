@@ -149,14 +149,17 @@
       <div id="login-view">
         <p class="eyebrow">Private access</p>
         <h2 id="admin-title">Admin <span class="accent-text">dashboard</span></h2>
-        <p class="admin-description">Enter your dashboard password to manage the portfolio.</p>
-        <form id="login-form">
-          <label for="admin-password">Password</label>
-          <input id="admin-password" type="password" autocomplete="current-password" required>
-          <button class="button button-primary full-button" type="submit">Unlock dashboard <span aria-hidden="true">↗</span></button>
+        <p class="admin-description">Email a one-time verification code to <strong>mbidhan474@gmail.com</strong> to continue.</p>
+        <button class="button button-primary full-button" id="send-code" type="button">Email me a verification code <span aria-hidden="true">↗</span></button>
+        <form id="otp-form" hidden>
+          <label for="admin-code">6-digit verification code</label>
+          <input id="admin-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000">
+          <button class="button button-primary full-button" type="submit">Verify &amp; unlock dashboard</button>
+          <button class="text-button" id="resend-code" type="button">Send a new code</button>
+          <p class="form-note">Code sent to <span id="otp-email">your email</span>. It expires in 10 minutes.</p>
         </form>
         <p class="form-error" id="login-error" role="alert"></p>
-        <p class="demo-notice">Demo access is client-side only. Change the default password in <code>app.js</code>; this dashboard is not suitable for protecting sensitive data.</p>
+        <p class="demo-notice">Configure your EmailJS service ID, template ID, and public key in <code>app.js</code>. This static-site verification is client-side and is not secure authentication; protect sensitive admin data with server-side auth.</p>
       </div>
       <div id="dashboard-view" hidden>
         <div class="dashboard-top">
